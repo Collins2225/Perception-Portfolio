@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Collins Njoku · Robotics Perception Engineer</title>
+    <meta name="description" content="Featured robotics and AI projects: object detection, visual servoing, pose estimation, drone navigation and more.">
+    <script>document.documentElement.classList.add('js');</script>
+    <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Cabinet+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Background Effects -->
+    <div class="grid-background"></div>
+    <div class="glow-orb"></div>
+    <div class="glow-orb"></div>
+    <div class="glow-orb"></div>
+
+    <!-- Robot companion (3D canvas + status readout) -->
+    <canvas id="robot" aria-hidden="true"></canvas>
+    <div class="robot-hud" aria-hidden="true"><i></i><span>UNIT-07 <b id="hud-text">ONLINE</b></span></div>
+
+    <!-- Navigation -->
+    <nav class="site-nav" aria-label="Main">
+        <div class="container">
+            <a class="logo" href="index.html" aria-label="Perception AI, home">PERCEPTION<span>.AI</span></a>
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+            <ul id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html" aria-current="page">Projects</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="interests.html">Interests</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="main">
+    <section id="projects">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Portfolio</div>
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-subtitle">Applied AI and perception systems for real robotic platforms</p>
+            </div>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-visual">
+                        <div class="project-icon" style="color: var(--accent-cyan);">🤖</div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Computer Vision · YOLO · Deep Learning</span>
+                        <h3>Deep Learning Object Detection for Autonomous Robot</h3>
+                        <p class="project-desc">Built a real-time perception system for an autonomous mobile robot using deep learning-based object detection. Implemented YOLO architecture with OpenCV for processing camera feeds, enabling the robot to identify and track obstacles, navigate complex environments, and make intelligent path-planning decisions. This project sparked my passion for perception-driven robotics and demonstrated the power of computer vision in real-world autonomous systems.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">YOLO</span>
+                            <span class="tech-tag">OpenCV</span>
+                            <span class="tech-tag">Deep Learning</span>
+                            <span class="tech-tag">Computer Vision</span>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <span class="metric-value">Real-time</span>
+                                <span class="metric-label">Detection</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">Multi-object</span>
+                                <span class="metric-label">Tracking</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">Autonomous</span>
+                                <span class="metric-label">Navigation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-visual">
+                        <div class="project-icon" style="color: var(--accent-green);">🎤</div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">AI · Speech Recognition · Security</span>
+                        <h3>AI Voice-Controlled Assistant with Multi-Layer Authentication</h3>
+                        <p class="project-desc">Developed an intelligent voice-controlled media assistant featuring advanced multi-layer authentication and distance-optimized speech recognition. Implemented wake word detection, dynamic microphone sensitivity adjustment for varying distances, and secure voice-based password verification. The system demonstrates sophisticated natural language processing and robust security mechanisms, showcasing the broader applications of AI beyond traditional robotics.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Speech Recognition</span>
+                            <span class="tech-tag">NLP</span>
+                            <span class="tech-tag">Security</span>
+                            <span class="tech-tag">AI</span>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <span class="metric-value">Multi-layer</span>
+                                <span class="metric-label">Security</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">Distance</span>
+                                <span class="metric-label">Optimized</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">Wake Word</span>
+                                <span class="metric-label">Detection</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-visual">
+                        <div class="project-icon" style="color: var(--accent-orange);">🎯</div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Visual Servoing · Control Systems · Simulation</span>
+                        <h3>Visual Servoing System (Simulation-Based)</h3>
+                        <p class="project-desc">Implemented a vision-based closed-loop control system for a simulated robotic arm. The robot uses camera feedback to detect and track a target object and adjusts its motion in real-time to minimize positional error. The system demonstrates the integration of computer vision, control systems, and robotics simulation in a fully software-based environment, showcasing the practical application of visual feedback for precise robotic manipulation.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Computer Vision</span>
+                            <span class="tech-tag">Control Theory</span>
+                            <span class="tech-tag">Robotics Simulation</span>
+                            <span class="tech-tag">Real-time Feedback</span>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <span class="metric-value">Real-time</span>
+                                <span class="metric-label">Tracking</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">Closed-loop</span>
+                                <span class="metric-label">Control</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">Vision-based</span>
+                                <span class="metric-label">Feedback</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card">
+                    <div class="project-visual">
+                        <div class="project-icon" style="color: var(--accent-cyan);">🤸</div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Pose Estimation · Human-Robot Interaction · AI</span>
+                        <h3>Human Pose Estimation for Robot Imitation</h3>
+                        <p class="project-desc">Developed a pose estimation system enabling a simulated humanoid robot to imitate human movements in real-time. The system captures human skeletal keypoints using computer vision algorithms and translates them into corresponding robotic joint commands. This project demonstrates advanced human-robot interaction, bridging the gap between human motion and robotic control for applications in teleoperation, physical therapy assistance, and intuitive robot programming.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Pose Estimation</span>
+                            <span class="tech-tag">OpenCV</span>
+                            <span class="tech-tag">Robotics</span>
+                            <span class="tech-tag">Motion Mapping</span>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <span class="metric-value">Real-time</span>
+                                <span class="metric-label">Imitation</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">Human-Robot</span>
+                                <span class="metric-label">Interaction</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">Motion</span>
+                                <span class="metric-label">Mapping</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card">
+                    <div class="project-visual">
+                        <div class="project-icon" style="color: var(--accent-green);">🚁</div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Autonomous Navigation · Computer Vision · Simulation</span>
+                        <h3>Autonomous Drone Vision Navigation (Simulation)</h3>
+                        <p class="project-desc">Simulated an autonomous drone navigating through complex obstacle fields using vision-based perception and control. Implemented obstacle detection from camera feeds, path planning to compute safe trajectories, and a closed-loop vision-based control policy that continuously adjusts the drone's motion based on visual feedback. This project demonstrates AI-driven autonomous navigation in a high-fidelity simulation environment, showcasing how vision, planning, and control can be integrated for robust aerial robotics.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">OpenCV</span>
+                            <span class="tech-tag">AirSim</span>
+                            <span class="tech-tag">Path Planning</span>
+                            <span class="tech-tag">Vision-based Control</span>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <span class="metric-value">Obstacle</span>
+                                <span class="metric-label">Detection</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">Safe</span>
+                                <span class="metric-label">Trajectories</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">Autonomous</span>
+                                <span class="metric-label">Navigation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card">
+                    <div class="project-visual">
+                        <div class="project-icon" style="color: var(--accent-orange);">😊</div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Computer Vision · Deep Learning · CNN</span>
+                        <h3>Facial Emotion Recognition</h3>
+                        <p class="project-desc">Built a facial emotion recognition system that identifies emotions such as happy, sad, angry, or surprised from images of human faces. Used the FER 2013 labeled dataset of facial expressions, preprocessed the images, and trained a convolutional neural network (CNN) to classify emotions. Evaluated the model's accuracy on the test set, demonstrating end-to-end deep learning for affective computing and human-centric AI applications.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">CNN</span>
+                            <span class="tech-tag">FER 2013</span>
+                            <span class="tech-tag">PyTorch / TensorFlow</span>
+                            <span class="tech-tag">Image Preprocessing</span>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <span class="metric-value">Multi-class</span>
+                                <span class="metric-label">Emotion</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">CNN</span>
+                                <span class="metric-label">Architecture</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">Accuracy</span>
+                                <span class="metric-label">Evaluation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-main">
+                <!-- Brand & About Section -->
+                <div class="footer-brand">
+                    <h2 class="footer-title">PERCEPTION<span style="color: var(--accent-green);">.AI</span></h2>
+                    <p class="footer-description">Mechatronics & Robotics Engineering student specializing in computer vision, AI, and autonomous systems. Building intelligent robotic systems that perceive, understand, and interact with the world.</p>
+                    
+                    <!-- Social Links -->
+                    <nav class="footer-social" aria-label="Social media links">
+                        <a href="mailto:collinschukwuma30@gmail.com" class="social-icon" title="Email" aria-label="Send email">📧</a>
+                        <a href="https://github.com/collins2225" class="social-icon" target="_blank" title="GitHub" aria-label="Visit GitHub profile">💻</a>
+                        <a href="https://www.linkedin.com/in/collins-njoku-6667443b4" class="social-icon" target="_blank" title="LinkedIn" aria-label="Visit LinkedIn profile">🔗</a>
+                        <a href="https://twitter.com/Collins659088" class="social-icon" target="_blank" title="Twitter" aria-label="Visit Twitter profile">🐦</a>
+                    </nav>
+                </div>
+                
+                <!-- Quick Links Column -->
+                <nav class="footer-column" aria-label="Quick links">
+                    <h3 class="footer-heading">Navigation</h3>
+                    <ul class="footer-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="skills.html">Skills</a></li>
+                        <li><a href="interests.html">Interests</a></li>
+                        <li><a href="resume.html">Resume</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <!-- Resources Column -->
+                <nav class="footer-column" aria-label="Resources">
+                    <h3 class="footer-heading">Resources</h3>
+                    <ul class="footer-list">
+                        <li><a href="Collins-Njoku-CV.pdf" download>Download CV</a></li>
+                        <li><a href="https://github.com/collins2225" target="_blank">GitHub Projects</a></li>
+                        <li><a href="https://www.linkedin.com/in/collins-njoku-6667443b4" target="_blank">LinkedIn Profile</a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <!-- Footer Bottom / Legal -->
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2026 Collins Njoku. All rights reserved.</p>
+                    <p class="footer-tagline">Built with passion for intelligent systems</p>
+                </div>
+                <div class="footer-meta">
+                    <p><strong>Education:</strong> Belgorod State University</p>
+                    <p><strong>Graduation:</strong> 2027</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="site.js" defer></script>
+    <script type="module" src="robot.js"></script>
+</body>
+</html>

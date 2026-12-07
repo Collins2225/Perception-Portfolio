@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume | Collins Njoku · Robotics Perception Engineer</title>
+    <meta name="description" content="Resume of Collins Njoku: education, technical skills, projects and research interests. Download the CV as a PDF.">
+    <script>document.documentElement.classList.add('js');</script>
+    <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Cabinet+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Background Effects -->
+    <div class="grid-background"></div>
+    <div class="glow-orb"></div>
+    <div class="glow-orb"></div>
+    <div class="glow-orb"></div>
+
+    <!-- Robot companion (3D canvas + status readout) -->
+    <canvas id="robot" aria-hidden="true"></canvas>
+    <div class="robot-hud" aria-hidden="true"><i></i><span>UNIT-07 <b id="hud-text">ONLINE</b></span></div>
+
+    <!-- Navigation -->
+    <nav class="site-nav" aria-label="Main">
+        <div class="container">
+            <a class="logo" href="index.html" aria-label="Perception AI, home">PERCEPTION<span>.AI</span></a>
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+            <ul id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="interests.html">Interests</a></li>
+                <li><a href="resume.html" aria-current="page">Resume</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="main">
+    <section id="resume">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Curriculum Vitae</div>
+                <h2 class="section-title">Resume</h2>
+                <p class="section-subtitle">Collins Njoku · Mechatronics &amp; Robotics Engineering Student</p>
+                <div class="resume-actions">
+                    <a href="Collins-Njoku-CV.pdf" class="btn btn-primary" download>Download CV (PDF)</a>
+                    <a href="contact.html" class="btn btn-secondary">Get in Touch</a>
+                </div>
+            </div>
+            <div class="resume-grid">
+                <div class="resume-col">
+                    <div class="resume-block">
+                        <h3>Education</h3>
+                        <h4>B.Eng. Mechatronics and Robotics Engineering</h4>
+                        <p class="resume-meta">Belgorod State University · Expected graduation 2027</p>
+                        <p class="resume-meta" style="margin-bottom:0.5rem;">Relevant coursework</p>
+                        <ul class="resume-list">
+                            <li>Artificial Intelligence for Robotics</li>
+                            <li>Computer Vision</li>
+                            <li>Control Systems</li>
+                            <li>Autonomous Systems</li>
+                            <li>Sensor Fusion</li>
+                        </ul>
+                    </div>
+                    <div class="resume-block">
+                        <h3>Technical Skills</h3>
+                        <dl>
+                            <div class="resume-skill-row"><dt>Programming</dt><dd>Python, C++, MATLAB</dd></div>
+                            <div class="resume-skill-row"><dt>Robotics</dt><dd>ROS / ROS2, SLAM, Motion Planning, Sensor Fusion, Gazebo</dd></div>
+                            <div class="resume-skill-row"><dt>Computer Vision &amp; AI</dt><dd>OpenCV, YOLO, PyTorch, TensorFlow, Deep Learning</dd></div>
+                            <div class="resume-skill-row"><dt>Tools</dt><dd>Linux, Git, Docker</dd></div>
+                        </dl>
+                    </div>
+                    <div class="resume-block">
+                        <h3>Research Interests</h3>
+                        <ul class="resume-list">
+                            <li>Robotics Perception</li>
+                            <li>Autonomous Vehicles</li>
+                            <li>Robotic Manipulation</li>
+                            <li>Computer Vision for Robotics</li>
+                        </ul>
+                    </div>
+                    <div class="resume-block">
+                        <h3>Contact</h3>
+                        <ul class="resume-contact">
+                            <li><span>Email</span><a href="mailto:collinschukwuma30@gmail.com">collinschukwuma30@gmail.com</a></li>
+                            <li><span>GitHub</span><a href="https://github.com/collins2225" target="_blank" rel="noopener">github.com/collins2225</a></li>
+                            <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/collins-njoku-6667443b4" target="_blank" rel="noopener">collins-njoku-6667443b4</a></li>
+                            <li><span>Twitter</span><a href="https://twitter.com/Collins659088" target="_blank" rel="noopener">@Collins659088</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="resume-col">
+                    <div class="resume-block">
+                        <h3>Projects</h3>
+                        <div class="resume-job">
+                            <h4>Autonomous Navigation with Object Detection</h4>
+                            <p class="resume-meta">Python, OpenCV, YOLO</p>
+                            <ul class="resume-list">
+                                <li>Built real-time perception pipeline for autonomous robot navigation</li>
+                                <li>Implemented YOLO-based object detection for obstacle recognition</li>
+                                <li>Integrated computer vision with robot decision-making logic</li>
+                                <li>Achieved real-time inference using optimized image processing pipeline</li>
+                            </ul>
+                        </div>
+                        <div class="resume-job">
+                            <h4>Visual Servoing Robotic Arm (Simulation)</h4>
+                            <p class="resume-meta">Python, Robotics Control</p>
+                            <ul class="resume-list">
+                                <li>Designed closed-loop visual control system for robotic arm manipulation</li>
+                                <li>Implemented target tracking using camera feedback</li>
+                                <li>Reduced positional error using vision-based control algorithms</li>
+                            </ul>
+                        </div>
+                        <div class="resume-job">
+                            <h4>AI Voice Controlled Assistant</h4>
+                            <p class="resume-meta">Python, SpeechRecognition, NLP</p>
+                            <ul class="resume-list">
+                                <li>Developed voice-based command system with authentication</li>
+                                <li>Implemented wake-word detection and command recognition</li>
+                                <li>Integrated secure voice password system</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="resume-block">
+                        <h3>Key Achievements</h3>
+                        <ul class="resume-list">
+                            <li>Developed multiple robotics perception projects using deep learning</li>
+                            <li>Implemented real-time computer vision pipelines</li>
+                            <li>Built robotics simulation systems combining perception and control</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-main">
+                <!-- Brand & About Section -->
+                <div class="footer-brand">
+                    <h2 class="footer-title">PERCEPTION<span style="color: var(--accent-green);">.AI</span></h2>
+                    <p class="footer-description">Mechatronics & Robotics Engineering student specializing in computer vision, AI, and autonomous systems. Building intelligent robotic systems that perceive, understand, and interact with the world.</p>
+                    
+                    <!-- Social Links -->
+                    <nav class="footer-social" aria-label="Social media links">
+                        <a href="mailto:collinschukwuma30@gmail.com" class="social-icon" title="Email" aria-label="Send email">📧</a>
+                        <a href="https://github.com/collins2225" class="social-icon" target="_blank" title="GitHub" aria-label="Visit GitHub profile">💻</a>
+                        <a href="https://www.linkedin.com/in/collins-njoku-6667443b4" class="social-icon" target="_blank" title="LinkedIn" aria-label="Visit LinkedIn profile">🔗</a>
+                        <a href="https://twitter.com/Collins659088" class="social-icon" target="_blank" title="Twitter" aria-label="Visit Twitter profile">🐦</a>
+                    </nav>
+                </div>
+                
+                <!-- Quick Links Column -->
+                <nav class="footer-column" aria-label="Quick links">
+                    <h3 class="footer-heading">Navigation</h3>
+                    <ul class="footer-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="skills.html">Skills</a></li>
+                        <li><a href="interests.html">Interests</a></li>
+                        <li><a href="resume.html">Resume</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <!-- Resources Column -->
+                <nav class="footer-column" aria-label="Resources">
+                    <h3 class="footer-heading">Resources</h3>
+                    <ul class="footer-list">
+                        <li><a href="Collins-Njoku-CV.pdf" download>Download CV</a></li>
+                        <li><a href="https://github.com/collins2225" target="_blank">GitHub Projects</a></li>
+                        <li><a href="https://www.linkedin.com/in/collins-njoku-6667443b4" target="_blank">LinkedIn Profile</a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <!-- Footer Bottom / Legal -->
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2026 Collins Njoku. All rights reserved.</p>
+                    <p class="footer-tagline">Built with passion for intelligent systems</p>
+                </div>
+                <div class="footer-meta">
+                    <p><strong>Education:</strong> Belgorod State University</p>
+                    <p><strong>Graduation:</strong> 2027</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="site.js" defer></script>
+    <script type="module" src="robot.js"></script>
+</body>
+</html>
