@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Collins Njoku · Robotics Perception Engineer</title>
+    <meta name="description" content="About Collins Njoku: robotics engineering student focused on computer vision, autonomous vehicles and robotic manipulation.">
+    <script>document.documentElement.classList.add('js');</script>
+    <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Cabinet+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Background Effects -->
+    <div class="grid-background"></div>
+    <div class="glow-orb"></div>
+    <div class="glow-orb"></div>
+    <div class="glow-orb"></div>
+
+    <!-- Robot companion (3D canvas + status readout) -->
+    <canvas id="robot" aria-hidden="true"></canvas>
+    <div class="robot-hud" aria-hidden="true"><i></i><span>UNIT-07 <b id="hud-text">ONLINE</b></span></div>
+
+    <!-- Navigation -->
+    <nav class="site-nav" aria-label="Main">
+        <div class="container">
+            <a class="logo" href="index.html" aria-label="Perception AI, home">PERCEPTION<span>.AI</span></a>
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+            <ul id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" aria-current="page">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="interests.html">Interests</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="main">
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Background</div>
+                <h2 class="section-title">About Me</h2>
+                <p class="section-subtitle">Driven by the challenge of teaching machines to perceive and interact with the world</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>I'm a <span class="highlight">Mechatronics and Robotics Engineering student</span> specializing in <span class="highlight">Autonomous Vehicles</span> and <span class="highlight">Robotic Manipulation</span>. My journey into AI-powered robotics began when I built a deep learning-based object detection system for an autonomous robot—a project that fundamentally shaped my passion for perception-driven robotic systems.</p>
+                    <p>Working with <span class="highlight">YOLO and OpenCV</span> ignited something special in me. There's a unique thrill in teaching machines to see and understand their environment, transforming raw visual data into intelligent decisions. This experience deepened my fascination with the perceptive side of robotics and opened my eyes to the incredible potential of computer vision in real-world applications.</p>
+                    <p>Beyond vision systems, I've explored the broader landscape of AI through projects like an <span class="highlight">AI voice-controlled assistant</span> with multi-layer authentication and distance-optimized speech recognition. Each project reinforces my belief that AI is the key to creating truly intelligent robotic systems that can seamlessly interact with our world.</p>
+                    <p>My goal is to pursue <span class="highlight">research in AI robotics</span>, pushing the boundaries of what autonomous systems can achieve. I'm driven by the challenge of building robots that don't just follow commands, but truly perceive, understand, and adapt to complex, dynamic environments.</p>
+                </div>
+                <div class="profile-section">
+                    <div class="profile-photo-frame">
+                        <img src="profile-photo.jpg" alt="Professional Photo">
+                    </div>
+                    <div class="focus-areas">
+                        <div class="focus-card">
+                            <h3>Vision & Perception</h3>
+                            <p>Object detection, semantic segmentation, depth estimation, and 3D reconstruction</p>
+                        </div>
+                        <div class="focus-card">
+                            <h3>Machine Learning</h3>
+                            <p>Training and deploying deep learning models for real-time inference</p>
+                        </div>
+                        <div class="focus-card">
+                            <h3>Robotics Software</h3>
+                            <p>ROS development, sensor fusion, SLAM, and motion planning integration</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-main">
+                <!-- Brand & About Section -->
+                <div class="footer-brand">
+                    <h2 class="footer-title">PERCEPTION<span style="color: var(--accent-green);">.AI</span></h2>
+                    <p class="footer-description">Mechatronics & Robotics Engineering student specializing in computer vision, AI, and autonomous systems. Building intelligent robotic systems that perceive, understand, and interact with the world.</p>
+                    
+                    <!-- Social Links -->
+                    <nav class="footer-social" aria-label="Social media links">
+                        <a href="mailto:collinschukwuma30@gmail.com" class="social-icon" title="Email" aria-label="Send email">📧</a>
+                        <a href="https://github.com/collins2225" class="social-icon" target="_blank" title="GitHub" aria-label="Visit GitHub profile">💻</a>
+                        <a href="https://www.linkedin.com/in/collins-njoku-6667443b4" class="social-icon" target="_blank" title="LinkedIn" aria-label="Visit LinkedIn profile">🔗</a>
+                        <a href="https://twitter.com/Collins659088" class="social-icon" target="_blank" title="Twitter" aria-label="Visit Twitter profile">🐦</a>
+                    </nav>
+                </div>
+                
+                <!-- Quick Links Column -->
+                <nav class="footer-column" aria-label="Quick links">
+                    <h3 class="footer-heading">Navigation</h3>
+                    <ul class="footer-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="skills.html">Skills</a></li>
+                        <li><a href="interests.html">Interests</a></li>
+                        <li><a href="resume.html">Resume</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <!-- Resources Column -->
+                <nav class="footer-column" aria-label="Resources">
+                    <h3 class="footer-heading">Resources</h3>
+                    <ul class="footer-list">
+                        <li><a href="Collins-Njoku-CV.pdf" download>Download CV</a></li>
+                        <li><a href="https://github.com/collins2225" target="_blank">GitHub Projects</a></li>
+                        <li><a href="https://www.linkedin.com/in/collins-njoku-6667443b4" target="_blank">LinkedIn Profile</a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <!-- Footer Bottom / Legal -->
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2026 Collins Njoku. All rights reserved.</p>
+                    <p class="footer-tagline">Built with passion for intelligent systems</p>
+                </div>
+                <div class="footer-meta">
+                    <p><strong>Education:</strong> Belgorod State University</p>
+                    <p><strong>Graduation:</strong> 2027</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="site.js" defer></script>
+    <script type="module" src="robot.js"></script>
+</body>
+</html>
