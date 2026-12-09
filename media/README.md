@@ -14,3 +14,4 @@ Put real footage or screenshots of each project in this folder, then list them i
 - Videos: `.mp4` (H.264), muted and looping. They play only while on screen. Aim for under 8 MB and about 1280 px wide.
 - Images: `.jpg`, `.png` or `.webp`.
 - The optional `poster` is the image shown before a video plays.
+- The optional `pos` sets which part of the image stays visible when the card crops it, e.g. `"50% 100%"` keeps the bottom edge.

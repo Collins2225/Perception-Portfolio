@@ -1,1 +1,7 @@
-{}
+{
+  "project-5": {
+    "src": "project-5.jpg",
+    "pos": "50% 100%",
+    "alt": "Simulated drone navigating between obstacles in a 3D environment"
+  }
+}
