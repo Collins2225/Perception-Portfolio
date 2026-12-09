@@ -61,6 +61,7 @@
                 var el = document.createElement(isVideo ? 'video' : 'img');
                 el.className = 'project-media';
                 var url = 'media/' + entry.src;
+                if (entry.pos) el.style.objectPosition = entry.pos;   // e.g. "50% 100%" keeps the bottom visible
                 if (isVideo) {
                     el.muted = true; el.loop = true; el.playsInline = true; el.setAttribute('playsinline', '');
                     el.preload = 'metadata';
