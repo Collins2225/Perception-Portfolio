@@ -1285,7 +1285,8 @@
             background: rgba(0, 0, 0, 0.55);
             padding: 0.2rem 0.5rem;
             border-radius: 4px;
-            top: 1.2rem;
+            top: auto;
+            bottom: 1.2rem;
         }
         @media (max-width: 768px) {
             .project-visual.has-media { min-height: 220px; }
