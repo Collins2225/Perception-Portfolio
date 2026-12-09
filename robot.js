@@ -179,11 +179,13 @@ function measure() {
         // The scroll position at which the robot sits in this stop
         let hy = !HY.length ? 0 : st.final ? maxScroll : clamp(cyDoc - vh / 2, 0, maxScroll);
         if (HY.length) hy = Math.max(hy, HY[HY.length - 1] + 1);
+        // real footage on the card: keep the robot to the side so it never hides the footage
+        const hasMedia = !!st.card && el.classList.contains('has-media');
         const cxNdc = (r.left + r.width / 2) / vw * 2 - 1;
         const cyNdc = 1 - 2 * (cyDoc - hy) / vh;          // anchor's screen y when held
         const k = {
-            x: cxNdc + (st.dx || 0) + (st.dxEl || 0) * r.width / vw * 2,
-            y: cyNdc + (st.dy || 0) + (st.dyPx || 0) / vh * 2, s: st.s, yaw: st.yaw, pitch: st.pitch, roll: st.roll,
+            x: cxNdc + (st.dx || 0) + (hasMedia ? .36 : (st.dxEl || 0)) * r.width / vw * 2,
+            y: cyNdc + (st.dy || 0) + (st.dyPx || 0) / vh * 2 + (hasMedia ? -.12 : 0), s: hasMedia ? st.s * .72 : st.s, yaw: st.yaw, pitch: st.pitch, roll: st.roll,
             mood: MOODS[st.mood], moodName: st.mood, label: st.label, sleep: st.sleep ? 1 : 0,
             card: st.card ? el.closest('.project-card') : null
         };
@@ -200,6 +202,7 @@ function resize() {
     measure();
 }
 addEventListener('resize', resize);
+addEventListener('portfolio:media', measure);
 new ResizeObserver(measure).observe(document.body);
 document.fonts?.ready.then(measure);
 addEventListener('load', measure);
