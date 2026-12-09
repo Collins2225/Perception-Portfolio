@@ -1,4 +1,9 @@
 {
+  "project-1": {
+    "src": "project-1.jpg",
+    "pos": "0% 50%",
+    "alt": "Robot vision window detecting a kite and a sports ball in a simulated environment, with live FPS and velocity readout"
+  },
   "project-4": {
     "src": "project-4.jpg",
     "pos": "0% 50%",
