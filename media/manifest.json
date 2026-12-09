@@ -2,7 +2,7 @@
   "project-4": {
     "src": "project-4.jpg",
     "pos": "0% 50%",
-    "alt": "Live pose tracking from a webcam, with joint angles and the skeleton overlay used to control a robot arm"
+    "alt": "Live pose tracking from a webcam with joint angles and skeleton overlay, beside the PyBullet robot arm it controls"
   },
   "project-5": {
     "src": "project-5.jpg",
