@@ -1030,8 +1030,8 @@
             translate: 0 34px;
             transition:
                 opacity 0.9s ease var(--d, 0s),
-                translate 1s cubic-bezier(.2, .8, .15, 1) var(--d, 0s),
-                transform 0.3s ease,
+                translate 1s var(--spring) var(--d, 0s),
+                transform 0.7s var(--spring),
                 border-color 0.3s ease,
                 box-shadow 0.3s ease,
                 background 0.3s ease;
@@ -1225,4 +1225,126 @@
         @media (max-width: 768px) {
             main > section:first-of-type { padding-top: 7rem; }
             .resume-block { padding: 1.5rem; }
+        }
+
+
+        /* =====================================================
+           REALISM 1 · REAL MEDIA ON PROJECT CARDS
+           Drop files in /media and list them in media/manifest.json
+           (see media/README.md). Cards without media keep their icon.
+           ===================================================== */
+        .project-visual.has-media { padding: 0; min-height: 300px; background: #05080c; }
+        .project-visual.has-media .project-icon { display: none; }
+        .project-media {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        .project-visual.has-media .project-media { opacity: 1; }
+        /* soft sensor vignette on the footage itself */
+        .project-visual.has-media::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+        }
+        .rec-tag {
+            position: absolute;
+            top: 1.4rem;
+            right: 1.8rem;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            color: #fff;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .rec-tag i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ff3b3b;
+            box-shadow: 0 0 10px #ff3b3b;
+            animation: hudBlink 1.2s ease-in-out infinite;
+        }
+        .project-visual.is-playing .rec-tag { opacity: 1; }
+        .project-visual .lock-tag { z-index: 2; }
+        .project-visual.has-media .lock-tag {
+            background: rgba(0, 0, 0, 0.55);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            top: 1.2rem;
+        }
+        @media (max-width: 768px) {
+            .project-visual.has-media { min-height: 220px; }
+        }
+
+        /* =====================================================
+           REALISM 2 · CAMERA-LENS LOOK (grain + vignette + bloom)
+           ===================================================== */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            pointer-events: none;
+            background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.42) 100%);
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            inset: -12%;
+            z-index: 61;
+            pointer-events: none;
+            opacity: 0.075;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+            background-size: 240px 240px;
+            animation: filmGrain 0.8s steps(1) infinite;
+        }
+        @keyframes filmGrain {
+            0%   { transform: translate(0, 0); }
+            20%  { transform: translate(-4%, 3%); }
+            40%  { transform: translate(3%, -5%); }
+            60%  { transform: translate(-5%, -2%); }
+            80%  { transform: translate(4%, 4%); }
+        }
+        /* light bloom on the brightest accents */
+        .site-nav a.logo,
+        .section-label,
+        .highlight { text-shadow: 0 0 22px rgba(0, 212, 255, 0.4); }
+
+        /* =====================================================
+           REALISM 5 · PHYSICAL MOTION (spring easing + momentum scroll)
+           ===================================================== */
+        :root { --spring: cubic-bezier(.2, .8, .15, 1); }
+        @supports (transition-timing-function: linear(0, 1)) {
+            :root { --spring: linear(0, 0.033, 0.116, 0.228, 0.352, 0.477, 0.594, 0.7, 0.79, 0.865, 0.924, 0.969, 1.001, 1.024, 1.037, 1.044, 1.046, 1.044, 1.041, 1.036, 1.03, 1.024, 1.019, 1.014, 1.01, 1.006, 1.003, 1.001, 1, 0.999, 0.998, 0.998, 0.998, 0.998, 0.998, 0.998, 0.999, 0.999, 0.999, 0.999, 1); }
+        }
+        .btn, .social-icon, .contact-btn {
+            transition: transform 0.6s var(--spring), box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+        .project-card, .focus-card, .skill-category, .interest-card {
+            transition: transform 0.7s var(--spring), border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+        }
+
+        /* Lenis (momentum scrolling) recommended base styles */
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-stopped { overflow: hidden; }
+
+        @media (prefers-reduced-motion: reduce) {
+            body::after { animation: none; }
+            .rec-tag i { animation: none; }
         }

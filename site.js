@@ -39,3 +39,71 @@
     document.addEventListener('click', function (e) { if (!nav.contains(e.target)) setOpen(false); });
     window.addEventListener('resize', function () { if (innerWidth > 960) setOpen(false); });
 })();
+
+/* ---------- Real media on project cards ----------
+   Reads media/manifest.json, e.g. { "project-1": { "src": "project-1.mp4", "alt": "..." } }
+   Cards with no entry (or a file that fails to load) keep their icon. */
+(function () {
+    var cards = document.querySelectorAll('.projects-grid .project-card');
+    if (!cards.length || !window.fetch) return;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    fetch('media/manifest.json', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .catch(function () { return {}; })
+        .then(function (manifest) {
+            cards.forEach(function (card, i) {
+                var entry = manifest['project-' + (i + 1)];
+                if (!entry || !entry.src) return;
+                var vis = card.querySelector('.project-visual');
+                if (!vis) return;
+                var isVideo = /\.(mp4|webm|mov)$/i.test(entry.src);
+                var el = document.createElement(isVideo ? 'video' : 'img');
+                el.className = 'project-media';
+                var url = 'media/' + entry.src;
+                if (isVideo) {
+                    el.muted = true; el.loop = true; el.playsInline = true; el.setAttribute('playsinline', '');
+                    el.preload = 'metadata';
+                    if (entry.poster) el.poster = 'media/' + entry.poster;
+                    el.setAttribute('aria-label', entry.alt || 'Project demo footage');
+                    el.src = url + '#t=0.1';
+                } else {
+                    el.alt = entry.alt || '';
+                    el.src = url;
+                }
+                var ok = function () {
+                    vis.insertBefore(el, vis.firstChild);
+                    vis.classList.add('has-media');
+                    window.dispatchEvent(new Event('portfolio:media'));
+                    if (isVideo) {
+                        var tag = document.createElement('span');
+                        tag.className = 'rec-tag'; tag.setAttribute('aria-hidden', 'true');
+                        tag.innerHTML = '<i></i>REC · CAM 0' + (i + 1);
+                        vis.appendChild(tag);
+                        if (reduce || !('IntersectionObserver' in window)) return;
+                        // play only while on screen
+                        new IntersectionObserver(function (es) {
+                            es.forEach(function (e) {
+                                if (e.isIntersecting) { el.play().then(function () { vis.classList.add('is-playing'); }).catch(function () {}); }
+                                else { el.pause(); vis.classList.remove('is-playing'); }
+                            });
+                        }, { threshold: 0.4 }).observe(vis);
+                    }
+                };
+                el.addEventListener(isVideo ? 'loadeddata' : 'load', ok, { once: true });
+                el.addEventListener('error', function () { el.remove(); }, { once: true });
+            });
+        });
+})();
+
+/* ---------- Momentum scrolling (Lenis) ---------- */
+(function () {
+    if (!window.Lenis) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    try {
+        var lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1, smoothWheel: true });
+        function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+        window.__lenis = lenis;
+    } catch (e) { /* normal scrolling stays */ }
+})();
