@@ -1,8 +1,13 @@
 {
   "project-1": {
     "src": "project-1.jpg",
-    "pos": "0% 50%",
-    "alt": "Robot vision window detecting a kite and a sports ball in a simulated environment, with live FPS and velocity readout"
+    "pos": "0% 30%",
+    "alt": "Robot vision window detecting a kite and a sports ball, beside the PyBullet simulation of the robot"
+  },
+  "project-3": {
+    "src": "project-3.jpg",
+    "pos": "0% 30%",
+    "alt": "Visual servoing robot-eye view tracking a checkered target, beside the PyBullet simulation of the robot arm"
   },
   "project-4": {
     "src": "project-4.jpg",
