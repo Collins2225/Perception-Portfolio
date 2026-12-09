@@ -1,21 +1,21 @@
 {
   "project-1": {
-    "src": "project-1.jpg",
+    "src": "project-1.jpg?v=3",
     "pos": "0% 30%",
     "alt": "Robot vision window detecting a kite and a sports ball, beside the PyBullet simulation of the robot"
   },
   "project-3": {
-    "src": "project-3.jpg",
+    "src": "project-3.jpg?v=3",
     "pos": "0% 30%",
     "alt": "Visual servoing robot-eye view tracking a checkered target, beside the PyBullet simulation of the robot arm"
   },
   "project-4": {
-    "src": "project-4.jpg",
+    "src": "project-4.jpg?v=3",
     "pos": "0% 50%",
     "alt": "Live pose tracking from a webcam with joint angles and skeleton overlay, beside the PyBullet robot arm it controls"
   },
   "project-5": {
-    "src": "project-5.jpg",
+    "src": "project-5.jpg?v=3",
     "pos": "50% 100%",
     "alt": "Simulated drone navigating between obstacles in a 3D environment"
   }
