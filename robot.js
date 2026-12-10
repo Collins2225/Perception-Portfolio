@@ -180,7 +180,7 @@ function measure() {
         let hy = !HY.length ? 0 : st.final ? maxScroll : clamp(cyDoc - vh / 2, 0, maxScroll);
         if (HY.length) hy = Math.max(hy, HY[HY.length - 1] + 1);
         // real footage on the card: keep the robot to the side so it never hides the footage
-        const hasMedia = !!st.card && el.classList.contains('has-media');
+        const hasMedia = !!st.card && (el.classList.contains('has-media') || el.classList.contains('has-caption'));
         const cxNdc = (r.left + r.width / 2) / vw * 2 - 1;
         const cyNdc = 1 - 2 * (cyDoc - hy) / vh;          // anchor's screen y when held
         const k = {
