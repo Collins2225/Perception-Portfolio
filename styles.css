@@ -1350,27 +1350,10 @@
             .rec-tag i { animation: none; }
         }
 
-        /* Text-only project cards (no capture): a clean caption instead of an icon */
-        .project-visual.has-caption {
-            justify-content: flex-start;
-            min-height: 300px;
-            padding: 2rem 9.5rem 2rem 3.5rem;
-        }
-        .project-caption { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 0.7rem; text-align: left; }
-        .project-caption .cap-kicker {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-        .project-caption .cap-title {
-            color: var(--text-primary);
-            font-size: clamp(1.4rem, 2.3vw, 2rem);
-            font-weight: 700;
-            line-height: 1.25;
-        }
-        .project-caption .cap-arrow { color: currentColor; }
-        .project-caption .cap-sub { color: var(--text-secondary); font-size: 0.95rem; }
-        @media (max-width: 768px) {
-            .project-visual.has-caption { min-height: 220px; padding: 2rem 1.75rem; }
+        /* Text-only project cards (no capture): no image panel, text on the left,
+           the site robot parks in the empty space on the right */
+        .project-card.no-visual { grid-template-columns: 1fr; }
+        .project-card.no-visual .project-content { max-width: min(62rem, 68%); }
+        @media (max-width: 1024px) {
+            .project-card.no-visual .project-content { max-width: none; }
         }
