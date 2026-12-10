@@ -18,5 +18,10 @@
     "src": "project-5.jpg?v=4",
     "pos": "50% 100%",
     "alt": "Simulated drone flying between obstacles, with its onboard camera view shown as an inset"
+  },
+  "project-7": {
+    "src": "project-7.jpg?v=1",
+    "pos": "50% 100%",
+    "alt": "The simulated four-wheel robot in a furnished living-room test scenario in Gazebo Harmonic"
   }
 }

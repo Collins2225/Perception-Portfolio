@@ -30,12 +30,12 @@ const STOPS = [
       m: { x: .80, y: .52, s: .42 } },
     { sel: '.profile-photo-frame',               dy: -.18, dx: -.30, s: 1.0, yaw: 28,  pitch: 6, roll: 4,  mood: 'cyan',   label: 'SCANNING · OPERATOR PROFILE',
       m: { x: .81, y: -.55, s: .42 } },
-    { sel: '#projects .section-header',           dy: .02, dx: .56,  s: .9,  yaw: -30, pitch: 4, roll: -5, mood: 'cyan',   label: 'INDEXING · 06 PROJECTS',
+    { sel: '#projects .section-header',           dy: .02, dx: .56,  s: .9,  yaw: -30, pitch: 4, roll: -5, mood: 'cyan',   label: 'INDEXING · 07 PROJECTS',
       m: { x: .80, y: .52, s: .42 } },
-    ...[0, 1, 2, 3, 4, 5].map(i => ({
+    ...[0, 1, 2, 3, 4, 5, 6].map(i => ({
       sel: `.projects-grid .project-card:nth-child(${i + 1}) .project-visual, .projects-grid .project-card.no-visual:nth-child(${i + 1})`, card: true,
       dxEl: .22, dy: -.02, s: .92, yaw: -24, pitch: 5, roll: i % 2 ? 4 : -4,
-      mood: ['cyan', 'green', 'orange'][i % 3], label: `TARGET LOCKED · PROJECT 0${i + 1}/06`,
+      mood: ['cyan', 'green', 'orange'][i % 3], label: `TARGET LOCKED · PROJECT 0${i + 1}/07`,
       m: { x: .81, y: -.58 + (i % 2) * .12, s: .42 } })),
     { sel: '#skills .section-header',            dy: .02, dx: .56,  s: .9,  yaw: -30, pitch: 4, roll: -5, mood: 'green',  label: 'LOADING · SKILL MODULES',
       m: { x: .81, y: -.55, s: .42 } },
