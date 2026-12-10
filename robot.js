@@ -43,7 +43,7 @@ const STOPS = [
       m: { x: .81, y: -.5, s: .42 } },
     { sel: '#resume .section-header',            dy: .02, dx: -.56, s: .9,  yaw: 30,  pitch: 4, roll: 5,  mood: 'orange', label: 'COMPILING · RESUME',
       m: { x: .81, y: -.5, s: .42 } },
-    { sel: '#contact .section-header',           dy: .02, dx: .50,  s: .9,  yaw: -28, pitch: 4, roll: -4, mood: 'cyan',   label: 'LINK READY · OPEN CHANNEL',
+    { sel: '#contact .contact-cards',             dy: -.26, dxEl: .34, s: .75, yaw: -28, pitch: 4, roll: -4, mood: 'cyan',   label: 'LINK READY · OPEN CHANNEL',
       m: { x: .81, y: -.55, s: .42 } },
     { sel: 'footer', edge: 'top', final: true,   dyPx: -80, dx: 0,   s: .52, yaw: 0,   pitch: 0, roll: 0,  mood: 'cyan',   label: 'STANDBY · DOCKED', sleep: true,
       m: { x: 0, y: -.35, s: .45 } },
