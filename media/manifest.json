@@ -15,8 +15,8 @@
     "alt": "Live pose tracking from a webcam with joint angles and skeleton overlay, beside the PyBullet robot arm it controls"
   },
   "project-5": {
-    "src": "project-5.jpg?v=3",
+    "src": "project-5.jpg?v=4",
     "pos": "50% 100%",
-    "alt": "Simulated drone navigating between obstacles in a 3D environment"
+    "alt": "Simulated drone flying between obstacles, with its onboard camera view shown as an inset"
   }
 }
