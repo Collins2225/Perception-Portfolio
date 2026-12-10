@@ -33,7 +33,7 @@ const STOPS = [
     { sel: '#projects .section-header',           dy: .02, dx: .56,  s: .9,  yaw: -30, pitch: 4, roll: -5, mood: 'cyan',   label: 'INDEXING · 06 PROJECTS',
       m: { x: .80, y: .52, s: .42 } },
     ...[0, 1, 2, 3, 4, 5].map(i => ({
-      sel: `.projects-grid .project-card:nth-child(${i + 1}) .project-visual`, card: true,
+      sel: `.projects-grid .project-card:nth-child(${i + 1}) .project-visual, .projects-grid .project-card.no-visual:nth-child(${i + 1})`, card: true,
       dxEl: .22, dy: -.02, s: .92, yaw: -24, pitch: 5, roll: i % 2 ? 4 : -4,
       mood: ['cyan', 'green', 'orange'][i % 3], label: `TARGET LOCKED · PROJECT 0${i + 1}/06`,
       m: { x: .81, y: -.58 + (i % 2) * .12, s: .42 } })),
@@ -181,10 +181,11 @@ function measure() {
         if (HY.length) hy = Math.max(hy, HY[HY.length - 1] + 1);
         // real footage on the card: keep the robot to the side so it never hides the footage
         const hasMedia = !!st.card && el.classList.contains('has-media');
+        const noVis = !!st.card && el.classList.contains('no-visual');   // text-only card: robot parks right of the text
         const cxNdc = (r.left + r.width / 2) / vw * 2 - 1;
         const cyNdc = 1 - 2 * (cyDoc - hy) / vh;          // anchor's screen y when held
         const k = {
-            x: cxNdc + (st.dx || 0) + (hasMedia ? .36 : (st.dxEl || 0)) * r.width / vw * 2,
+            x: cxNdc + (st.dx || 0) + (hasMedia ? .36 : noVis ? .35 : (st.dxEl || 0)) * r.width / vw * 2,
             y: cyNdc + (st.dy || 0) + (st.dyPx || 0) / vh * 2 + (hasMedia ? -.12 : 0), s: hasMedia ? st.s * .72 : st.s, yaw: st.yaw, pitch: st.pitch, roll: st.roll,
             mood: MOODS[st.mood], moodName: st.mood, label: st.label, sleep: st.sleep ? 1 : 0,
             card: st.card ? el.closest('.project-card') : null
