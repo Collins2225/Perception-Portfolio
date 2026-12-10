@@ -2,7 +2,7 @@
 (function () {
     var groups = [
         '.section-header', '.about-text p', '.profile-photo-frame', '.focus-card',
-        '.project-card', '.skill-category', '.interest-card', '.contact-content > p', '.contact-btn'
+        '.project-card', '.skill-category', '.interest-card', '.contact-content > p', '.contact-btn', '.contact-card'
     ];
     var els = [];
     groups.forEach(function (sel) {
