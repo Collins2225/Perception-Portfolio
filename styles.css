@@ -1424,3 +1424,24 @@
         .contact-card:hover .cc-arrow, .contact-card:focus-visible .cc-arrow { transform: translateX(5px); }
         @media (max-width: 900px) { .contact-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 560px) { .contact-cards { grid-template-columns: 1fr; } }
+
+        /* =====================================================
+           UI/UX POLISH: line icons instead of emoji, 44px targets
+           ===================================================== */
+        .social-icon svg { width: 20px; height: 20px; display: block; }
+        .project-icon svg { width: 1em; height: 1em; display: block; stroke-width: 1.4; }
+        .interest-icon { color: var(--accent-cyan); }
+        .interest-icon svg { width: 1em; height: 1em; display: block; margin: 0 auto; filter: drop-shadow(0 0 10px currentColor); }
+        .skill-category h3 svg { width: 1.25em; height: 1.25em; flex: none; }
+
+        /* bigger hit areas without changing how anything looks */
+        .site-nav a.logo { padding: 7px 0; margin: -7px 0; display: inline-block; }
+        .project-link { display: inline-flex; align-items: center; min-height: 44px; }
+        @media (min-width: 961px) {
+            .site-nav ul a::before { content: ''; position: absolute; inset: -12px -8px; }
+        }
+        @media (max-width: 768px) {
+            .social-icon { width: 44px; height: 44px; }
+            .footer-list a { display: inline-block; padding: 0.7rem 0; }
+            .footer-list li { margin-bottom: 0; }
+        }
