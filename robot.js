@@ -24,8 +24,8 @@ const CSS_MOOD = { cyan: '#00d4ff', green: '#00ff88', orange: '#ff6b35' };
    position; dxEl shifts by a fraction of the anchor's width.
    ------------------------------------------------------------------ */
 const STOPS = [
-    { sel: '.visual-demo',                       dy: .30, dx: -.02, s: 1.0,  yaw: -22, pitch: 4, roll: -3, mood: 'cyan',   label: 'ONLINE · AWAITING INPUT',
-      m: { x: .80, y: .52, s: .42 } },
+    { sel: '.cta-buttons',                       dy: .10, dxEl: .64, s: .56, yaw: -22, pitch: 4, roll: -3, mood: 'cyan',   label: 'ONLINE · AWAITING INPUT',
+      m: { x: .80, y: .66, s: .32 } },
     { sel: '#about .section-header',              dy: .02, dx: .56,  s: .9,  yaw: -30, pitch: 4, roll: -5, mood: 'cyan',   label: 'READING · OPERATOR FILE',
       m: { x: .80, y: .52, s: .42 } },
     { sel: '.profile-photo-frame',               dy: -.18, dx: -.30, s: 1.0, yaw: 28,  pitch: 6, roll: 4,  mood: 'cyan',   label: 'SCANNING · OPERATOR PROFILE',

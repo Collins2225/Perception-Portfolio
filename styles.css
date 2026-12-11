@@ -981,9 +981,31 @@
             footer { padding-bottom: 5rem; }
         }
 
-        /* Hero: leave a clear runway above the code window for the robot */
-        @media (min-width: 1025px) {
-            .visual-demo { padding-top: clamp(9rem, 30vh, 18rem); }
+        /* Hero: the 3D companion robot (built from companion/ into companion-robot.js) */
+        :root {
+            --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+            --color-ring: var(--accent-cyan);
+        }
+        .companion-stage { max-width: 30rem; width: 100%; justify-self: center; }
+        [data-slot="companion-robot"] {
+            position: relative;
+            margin-inline: auto;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border-radius: 1.5rem;
+        }
+        [data-slot="companion-robot"][role="button"] {
+            cursor: pointer;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        [data-slot="companion-robot"]:focus-visible {
+            outline: 2px solid var(--accent-cyan);
+            outline-offset: 4px;
+        }
+        @media (max-width: 1024px) {
+            .companion-stage { max-width: 22rem; }
         }
 
         /* "Target locked" brackets on the project the robot is inspecting */
