@@ -8,8 +8,8 @@ if (el) {
   createRoot(el).render(
     <CompanionRobot
       id='companion-robot'
-      screenTitle='PERCEPTION'
-      screenTagline='ROBOTICS'
+      screenTitle='UNIT-07'
+      screenTagline='ONLINE'
       ledColor='#00d4ff'
       titleFont={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace", fontWeight: 700 }}
       size={520}
