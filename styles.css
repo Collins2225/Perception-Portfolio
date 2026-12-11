@@ -1265,9 +1265,14 @@
             object-fit: cover;
             display: block;
             opacity: 0;
-            transition: opacity 0.8s ease;
+            transition: opacity 0.45s ease;
         }
-        .project-visual.has-media .project-media { opacity: 1; }
+        .project-visual.has-media .project-media.is-loaded { opacity: 1; }
+        html:not(.js) .project-media { opacity: 1; }
+        .project-visual.has-media { background: linear-gradient(110deg, #05080c 30%, #0b1117 50%, #05080c 70%); background-size: 200% 100%; animation: mediaShimmer 1.6s linear infinite; }
+        .project-visual.has-media:has(.is-loaded) { animation: none; background: #05080c; }
+        @keyframes mediaShimmer { to { background-position: -200% 0; } }
+        @media (prefers-reduced-motion: reduce) { .project-visual.has-media { animation: none; } }
         /* soft sensor vignette on the footage itself */
         .project-visual.has-media::before {
             content: '';

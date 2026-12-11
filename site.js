@@ -48,7 +48,12 @@
     if (!cards.length || !window.fetch) return;
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    fetch('media/manifest.json', { cache: 'no-cache' })
+    // Cards whose image is already in the HTML need no manifest round-trip
+    var pending = [].filter.call(cards, function (c) { var v = c.querySelector('.project-visual'); return v && !v.classList.contains('has-media'); });
+    document.querySelectorAll('.project-media').forEach(function (m) { if (m.complete) m.classList.add('is-loaded'); });
+    if (!pending.length) return;
+
+    fetch('media/manifest.json')
         .then(function (r) { return r.ok ? r.json() : {}; })
         .catch(function () { return {}; })
         .then(function (manifest) {
@@ -56,7 +61,7 @@
                 var entry = manifest['project-' + (i + 1)];
                 if (!entry || !entry.src) return;
                 var vis = card.querySelector('.project-visual');
-                if (!vis) return;
+                if (!vis || vis.classList.contains('has-media')) return;
                 var isVideo = /\.(mp4|webm|mov)$/i.test(entry.src);
                 var el = document.createElement(isVideo ? 'video' : 'img');
                 el.className = 'project-media';
@@ -74,6 +79,7 @@
                 }
                 var ok = function () {
                     vis.insertBefore(el, vis.firstChild);
+                    requestAnimationFrame(function () { el.classList.add('is-loaded'); });
                     vis.classList.add('has-media');
                     window.dispatchEvent(new Event('portfolio:media'));
                     if (isVideo) {
