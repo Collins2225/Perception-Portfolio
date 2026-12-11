@@ -13,7 +13,7 @@
     } }
     </script>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Cabinet+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=9">
+    <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -61,22 +61,8 @@
                         <a href="contact.html" class="btn btn-secondary">Get in Touch</a>
                     </div>
                 </div>
-                <div class="visual-demo">
-                    <div class="demo-frame">
-                        <div class="demo-header">
-                            <div class="demo-dot"></div>
-                            <div class="demo-dot"></div>
-                            <div class="demo-dot"></div>
-                        </div>
-                        <div class="demo-content">
-                            <div class="code-snippet">
-                                <span class="code-line"><span class="keyword">import</span> cv2, torch</span>
-                                <span class="code-line"><span class="keyword">from</span> perception <span class="keyword">import</span> <span class="function">DepthEstimator</span></span>
-                                <span class="code-line">model = <span class="function">YOLOv8</span>(<span class="string">'robotics.pt'</span>)</span>
-                                <span class="code-line">objects = model.<span class="function">detect</span>(frame)</span>
-                            </div>
-                        </div>
-                    </div>
+                <div class="visual-demo companion-stage">
+                    <div id="companion-robot-root" class="companion-mount" aria-label="Interactive 3D companion robot"></div>
                 </div>
             </div>
         </div>
@@ -142,6 +128,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
     <script src="site.js" defer></script>
-    <script type="module" src="robot.js?v=8"></script>
+    <script type="module" src="robot.js?v=9"></script>
+    <script type="module" src="companion-robot.js?v=1"></script>
 </body>
 </html>

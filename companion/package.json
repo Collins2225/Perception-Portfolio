@@ -1,0 +1,15 @@
+{
+  "name": "companion-robot-bundle",
+  "private": true,
+  "type": "module",
+  "description": "Builds ../companion-robot.js, the 3D companion robot shown on the Home page",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": {
+    "@react-three/drei": "^10.0.0",
+    "@react-three/fiber": "^9.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "0.160.0"
+  },
+  "devDependencies": { "esbuild": "^0.24.0" }
+}
