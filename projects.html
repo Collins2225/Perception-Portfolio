@@ -12,8 +12,12 @@
         "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
     } }
     </script>
+    <link rel="preload" as="image" href="media/project-1.webp?v=3" type="image/webp" fetchpriority="high">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=15">
+    <link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -31,16 +35,16 @@
     <!-- Navigation -->
     <nav class="site-nav" aria-label="Main">
         <div class="container">
-            <a class="logo" href="index.html?v=15" aria-label="Perception AI, home">PERCEPTION<span>.AI</span></a>
+            <a class="logo" href="index.html?v=16" aria-label="Perception AI, home">PERCEPTION<span>.AI</span></a>
             <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
             <ul id="nav-links">
-                <li><a href="index.html?v=15">Home</a></li>
-                <li><a href="about.html?v=15">About</a></li>
-                <li><a href="projects.html?v=15" aria-current="page">Projects</a></li>
-                <li><a href="skills.html?v=15">Skills</a></li>
-                <li><a href="interests.html?v=15">Interests</a></li>
-                <li><a href="resume.html?v=15">Resume</a></li>
-                <li><a class="nav-cta" href="contact.html?v=15">Contact</a></li>
+                <li><a href="index.html?v=16">Home</a></li>
+                <li><a href="about.html?v=16">About</a></li>
+                <li><a href="projects.html?v=16" aria-current="page">Projects</a></li>
+                <li><a href="skills.html?v=16">Skills</a></li>
+                <li><a href="interests.html?v=16">Interests</a></li>
+                <li><a href="resume.html?v=16">Resume</a></li>
+                <li><a class="nav-cta" href="contact.html?v=16">Contact</a></li>
             </ul>
         </div>
     </nav>
@@ -56,8 +60,11 @@
             <div class="projects-grid">
                 <!-- Project 1 -->
                 <div class="project-card">
-                    <div class="project-visual">
-                        <div class="project-icon" style="color: var(--accent-cyan);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3"/></svg></div>
+                    <div class="project-visual has-media">
+                        <picture>
+                            <source srcset="media/project-1.webp?v=3" type="image/webp">
+                            <img class="project-media" src="media/project-1.jpg?v=3" width="796" height="596" alt="Robot vision window detecting a kite and a sports ball, beside the PyBullet simulation of the robot" style="object-position: 0% 30%" loading="eager" fetchpriority="high" decoding="async" onload="this.classList.add('is-loaded')">
+                        </picture>
                     </div>
                     <div class="project-content">
                         <span class="project-tag">Computer Vision · YOLO · Deep Learning</span>
@@ -121,8 +128,11 @@
 
                 <!-- Project 3 -->
                 <div class="project-card">
-                    <div class="project-visual">
-                        <div class="project-icon" style="color: var(--accent-orange);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
+                    <div class="project-visual has-media">
+                        <picture>
+                            <source srcset="media/project-3.webp?v=3" type="image/webp">
+                            <img class="project-media" src="media/project-3.jpg?v=3" width="696" height="518" alt="Visual servoing robot-eye view tracking a checkered target, beside the PyBullet simulation of the robot arm" style="object-position: 0% 30%" loading="eager" decoding="async" onload="this.classList.add('is-loaded')">
+                        </picture>
                     </div>
                     <div class="project-content">
                         <span class="project-tag">Visual Servoing · Control Systems · Simulation</span>
@@ -155,8 +165,11 @@
 
                 <!-- Project 4 -->
                 <div class="project-card">
-                    <div class="project-visual">
-                        <div class="project-icon" style="color: var(--accent-cyan);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.8" r="2.2"/><path d="M12 8v6M12 10l-4.2 3M12 10l4.2 3M12 14l-3 6.2M12 14l3 6.2"/></svg></div>
+                    <div class="project-visual has-media">
+                        <picture>
+                            <source srcset="media/project-4.webp?v=3" type="image/webp">
+                            <img class="project-media" src="media/project-4.jpg?v=3" width="796" height="590" alt="Live pose tracking from a webcam with joint angles and skeleton overlay, beside the PyBullet robot arm it controls" style="object-position: 0% 50%" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')">
+                        </picture>
                     </div>
                     <div class="project-content">
                         <span class="project-tag">Pose Estimation · Human-Robot Interaction · AI</span>
@@ -189,8 +202,11 @@
 
                 <!-- Project 5 -->
                 <div class="project-card">
-                    <div class="project-visual">
-                        <div class="project-icon" style="color: var(--accent-green);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><circle cx="5" cy="5" r="2.4"/><circle cx="19" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M9.8 9.8L6.7 6.7M14.2 9.8l3.1-3.1M9.8 14.2l-3.1 3.1M14.2 14.2l3.1 3.1"/></svg></div>
+                    <div class="project-visual has-media">
+                        <picture>
+                            <source srcset="media/project-5.webp?v=4" type="image/webp">
+                            <img class="project-media" src="media/project-5.jpg?v=4" width="750" height="728" alt="Simulated drone flying between obstacles, with its onboard camera view shown as an inset" style="object-position: 50% 100%" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')">
+                        </picture>
                     </div>
                     <div class="project-content">
                         <span class="project-tag">Autonomous Navigation · Computer Vision · Simulation</span>
@@ -254,8 +270,11 @@
 
                 <!-- Project 7 -->
                 <div class="project-card">
-                    <div class="project-visual">
-                        <div class="project-icon" style="color: var(--accent-cyan);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.1 5.5-5.5 2.1 2.1-5.5z"/></svg></div>
+                    <div class="project-visual has-media">
+                        <picture>
+                            <source srcset="media/project-7.webp?v=1" type="image/webp">
+                            <img class="project-media" src="media/project-7.jpg?v=1" width="960" height="610" alt="The simulated four-wheel robot in a furnished living-room test scenario in Gazebo Harmonic" style="object-position: 50% 100%" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')">
+                        </picture>
                     </div>
                     <div class="project-content">
                         <span class="project-tag">Obstacle Avoidance · ROS 2 · Simulation</span>
@@ -311,13 +330,13 @@
                 <nav class="footer-column" aria-label="Quick links">
                     <h3 class="footer-heading">Navigation</h3>
                     <ul class="footer-list">
-                        <li><a href="index.html?v=15">Home</a></li>
-                        <li><a href="about.html?v=15">About</a></li>
-                        <li><a href="projects.html?v=15">Projects</a></li>
-                        <li><a href="skills.html?v=15">Skills</a></li>
-                        <li><a href="interests.html?v=15">Interests</a></li>
-                        <li><a href="resume.html?v=15">Resume</a></li>
-                        <li><a href="contact.html?v=15">Contact</a></li>
+                        <li><a href="index.html?v=16">Home</a></li>
+                        <li><a href="about.html?v=16">About</a></li>
+                        <li><a href="projects.html?v=16">Projects</a></li>
+                        <li><a href="skills.html?v=16">Skills</a></li>
+                        <li><a href="interests.html?v=16">Interests</a></li>
+                        <li><a href="resume.html?v=16">Resume</a></li>
+                        <li><a href="contact.html?v=16">Contact</a></li>
                     </ul>
                 </nav>
                 
@@ -348,7 +367,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
-    <script src="site.js?v=15" defer></script>
-    <script type="module" src="robot.js?v=15"></script>
+    <script src="site.js?v=16" defer></script>
+    <script type="module" src="robot.js?v=16"></script>
 </body>
 </html>
